@@ -23,7 +23,7 @@
     <nav class="nav" aria-label="Разделы">
       <a href="../m/today.html" >Сегодня</a>
       
-      <a href="../m/admin.html" >Дела <span class="nav__badge" aria-label="6 ждут">6</span></a>
+      <a href="../m/admin.html" >Дела</a>
       <a href="../m/clients.html" aria-current="page">Клиенты</a>
       <a href="../m/mail-queue.html" >Рассылки</a>
       <a href="../m/stats.html" >Сводка</a>
@@ -43,7 +43,7 @@
   
   
   <span class="badge">нет мессенджера — звонок</span>
-  <span class="muted">клиент с 16.11.2026</span>
+  <span class="muted">клиент с 03.12.2026</span>
 </p>
 
 
@@ -135,7 +135,7 @@
 <h2 id="bookings">Записи</h2>
 
 <div class="card">
-  <div class="row row--between"><strong>Сегодня 16:30</strong><span class="badge ">приехал</span></div>
+  <div class="row row--between"><strong>Завтра 10:00</strong><span class="badge ">приехал</span></div>
   <div class="small">Тормозная система · <span class="plate">К404КК102</span> · телефон</div>
 </div>
 
@@ -150,13 +150,13 @@
 
 <div class="card">
   <div class="row row--between">
-    <strong>16.11.2026 · <span class="plate">К404КК102</span></strong>
+    <strong>03.12.2026 · <span class="plate">К404КК102</span></strong>
     <span class="badge badge--gold">Ждём согласования</span>
   </div>
   <div class="small muted">Согласовано 0 ₽ · 148 500 км</div>
   <div class="btns" style="margin-top:8px">
     <a class="btn" href="../m/visit-awaiting_approval.html">Карточка визита</a>
-    <a class="btn btn--ghost" href="http://localhost:8765/r/ASv8RCv701Ctd20mbYDzUx5Sg_FttOie" target="_blank" rel="noopener">Отчёт клиента</a>
+    <a class="btn btn--ghost" href="http://localhost:8765/r/Szmux1UfwS7XUFesQTlyoNlDhnUsqY4b" target="_blank" rel="noopener">Отчёт клиента</a>
   </div>
 </div>
 
@@ -164,23 +164,41 @@
 <h2 id="messages">Сообщения</h2>
 <h3 class="muted" style="margin:6px 0">Запланировано</h3>
 
-<p class="empty">Ничего не запланировано.</p>
+<div class="card">
+  <div class="row row--between"><strong>Напоминание за 2 часа</strong><span class="small mono">Завтра 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Ждём вас сегодня в 10:00: ул. Трамвайная, 15/4 (рядом с рынком «Радуга»). Телефон: +7 993 133-93-36.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Машина принята</strong><span class="small mono">Завтра 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Приняли машину К404КК102. Сейчас осмотрим и пришлём отчёт с фото.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Отчёт и смета</strong><span class="small mono">Завтра 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Осмотр К404КК102 готов. Нашли: срочно — 1, можно позже — 2.
+Отчёт с фото и сметой: http://localhost:8765/r/Szmux1UfwS7XUFesQTlyoNlDhnUsqY4b
+Отметьте, что делаем сейчас, а что позже.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
 
 <h3 class="muted" style="margin:14px 0 6px">Было</h3>
 
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Отчёт и смета</strong> · <span class="mono">Сегодня 16:14</span></div>
-    <div class="small muted">отправлено администратору: позвонить</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Машина принята</strong> · <span class="mono">Сегодня 16:14</span></div>
-    <div class="small muted">не отправлено: сообщение стало ненужным</div>
-  </div>
-</div>
+<p class="empty">Сообщений не было.</p>
 
 
 <h2 id="consents">Журнал согласий</h2>

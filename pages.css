@@ -204,6 +204,7 @@
 .done { background: var(--c-bone); color: var(--c-ink); }
 .done__h { font-size: clamp(3.2rem, 7vw, 6.4rem); }
 .done__when { margin: 14px 0 10px; font: 800 clamp(2rem, 4vw, 3.4rem)/1 var(--f-display); text-transform: uppercase; }
+.done__when--text { font: 600 1.3rem/1.35 var(--f-text); text-transform: none; }
 .done p + p { margin-top: 8px; }
 .done .btns { margin-top: 24px; }
 .done .btn--ghost { border-color: var(--c-ink); color: var(--c-ink); }
@@ -276,3 +277,10 @@
   .more__list a, .jump a, .opt, .slot span { transition: none; }
 }
 .book .link { text-decoration-color: var(--c-ink); }
+
+/* уведомление о cookies (боевая сборка) */
+.cookies { position: fixed; left: var(--gut); right: var(--gut); bottom: calc(var(--gut) + 64px); z-index: 80; max-width: 560px; margin-inline: auto; display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: var(--c-bg-2); color: var(--c-text); border: 1px solid var(--c-line); border-radius: 12px; font-size: 15px; line-height: 1.4; }
+.cookies p { margin: 0; }
+.cookies a { color: var(--c-gold); }
+.cookies .btn { flex: none; min-height: 44px; padding: 0 18px; }
+@media (min-width: 900px) { .cookies { bottom: var(--gut); } }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Запись в автосервис онлайн — Sin Auto, Уфа</title>
-<meta name="description" content="Онлайн-запись в Sin Auto: выберите работу и свободное время. Осмотр ходовой бесплатно. Уфа, Трамвайная, 15/4.">
+<title>Заявка на запись в автосервис — Sin Auto, Уфа</title>
+<meta name="description" content="Запись в Sin Auto по телефону и в Telegram. Осмотр ходовой бесплатно. Уфа, Трамвайная, 15/4.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="box-hours" content="{&quot;week&quot;:[[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;]],&quot;special&quot;:{}}">
 <link rel="canonical" href="https://artem111-oss.github.io/sinauto-preview/zapis/">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../pages.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Cpath d='M14 1.5 26.5 8.75v14.5L14 30.5 1.5 23.25V8.75Z' fill='%23100e0c' stroke='%23cba55b' stroke-width='2.5'/%3E%3C/svg%3E">
-<meta name="box-api" content="demo">
+<meta name="box-api" content="">
 </head>
 <body class="page page--zapis page--plain">
 <a class="skip" href="#main">К содержанию</a>
@@ -38,7 +38,7 @@
       <ul class="menu__main">
         <li><a href="../">Главная</a></li>
         <li><a href="../price/">Цены и услуги</a></li>
-        <li><a href="../zapis/">Запись онлайн</a></li>
+        <li><a href="../zapis/">Запись</a></li>
         <li><a href="../kontakty/">Контакты</a></li>
         <li><a href="../garantiya/">Гарантия</a></li>
       </ul>
@@ -61,14 +61,13 @@
     <ol><li><a href="../">Главная</a></li><li><span aria-current="page">Запись</span></li></ol>
   </nav>
   <h1 class="phead__h zhead__h" id="page-h">Запись</h1>
-  <p class="zhead__lead">Три шага: работа, время, контакты. Удобнее голосом — <a class="link" href="tel:+79931339336">+7 993 133-93-36</a>.</p>
-</section>
+<p class="zhead__lead">Оставьте заявку — перезвоним и подберём время. Или сразу позвоните: <a class="link" href="tel:+79931339336">+7 993 133-93-36</a>.</p></section>
 
 <div class="zgrid wrap">
   <div class="zmain">
     <div class="zoff" data-offline hidden tabindex="-1">
-      <h2 class="zoff__h">Онлайн-запись сейчас не отвечает</h2>
-      <p>Запишем по телефону или в чате, каждый день с 10:00 до 20:00.</p>
+      <h2 class="zoff__h">Заявка не отправилась</h2>
+      <p>Сайт не смог передать заявку. Позвоните или напишите — запишем сразу, каждый день с 10:00 до 20:00.</p>
       <div class="btns">
         <a class="btn btn--ink" href="tel:+79931339336">Позвонить +7 993 133-93-36</a>
         <a class="btn btn--line" href="https://t.me/+79931339336">Написать в Telegram</a>
@@ -77,130 +76,135 @@
 
     <noscript>
       <div class="zoff">
-        <h2 class="zoff__h">Для онлайн-записи нужен JavaScript</h2>
+        <h2 class="zoff__h">Для заявки нужен JavaScript</h2>
         <p>Запишем по телефону <a href="tel:+79931339336">+7 993 133-93-36</a> или в <a href="https://t.me/+79931339336">Telegram</a>.</p>
       </div>
     </noscript>
 
-    <form class="booking" data-booking data-tz="Asia/Yekaterinburg" data-consent-version="pd-v1-2026-11-16+ads-v1-2026-11-16" data-tg="https://t.me/+79931339336" novalidate>
-      <fieldset class="bstep" data-step="1">
+    <form class="booking" data-lead data-api="demo" data-tz="Asia/Yekaterinburg" data-consent-version="pd-v1-2026-11-16+ads-v1-2026-11-16" novalidate>
+      <fieldset class="bstep">
         <legend><span class="bstep__no" aria-hidden="true">1</span><span class="bstep__h">Что сделать</span></legend>
-        <div class="opts" role="radiogroup" aria-label="Работы с онлайн-записью">
+        <div class="opts" role="radiogroup" aria-label="Работа">
           <label class="opt">
-            <input type="radio" name="service" value="inspect-chassis" data-bookable="1" data-name="Осмотр ходовой">
+            <input type="radio" name="service" value="" data-name="Не знаю, нужен осмотр" checked>
+            <span class="opt__name">Не знаю, нужен осмотр</span>
+            <span class="opt__price">Осмотр ходовой бесплатно</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="inspect-chassis" data-name="Осмотр ходовой">
             <span class="opt__name">Осмотр ходовой</span>
             <span class="opt__price">0 ₽, бесплатно</span>
           </label>
           <label class="opt">
-            <input type="radio" name="service" value="brakes" data-bookable="1" data-name="Тормозная система">
-            <span class="opt__name">Тормозная система</span>
-            <span class="opt__price">назовём после бесплатного осмотра</span>
-          </label>
-          <label class="opt">
-            <input type="radio" name="service" value="alignment" data-bookable="1" data-name="Развал-схождение">
-            <span class="opt__name">Развал-схождение</span>
-            <span class="opt__price">назовём после бесплатного осмотра</span>
-          </label>
-          <label class="opt">
-            <input type="radio" name="service" value="oil-change" data-bookable="1" data-name="Замена масла и фильтров">
-            <span class="opt__name">Замена масла и фильтров</span>
-            <span class="opt__price">работа бесплатно при покупке масла у нас</span>
-          </label>
-          <label class="opt">
-            <input type="radio" name="service" value="service-to" data-bookable="1" data-name="Техническое обслуживание">
-            <span class="opt__name">Техническое обслуживание</span>
-            <span class="opt__price">назовём после бесплатного осмотра</span>
-          </label>
-          <label class="opt">
-            <input type="radio" name="service" value="computer-diag" data-bookable="1" data-name="Компьютерная диагностика">
-            <span class="opt__name">Компьютерная диагностика</span>
-            <span class="opt__price">назовём после бесплатного осмотра</span>
-          </label>
-          <label class="opt">
-            <input type="radio" name="service" value="ac-service" data-bookable="1" data-name="Кондиционер: диагностика и заправка">
-            <span class="opt__name">Кондиционер: диагностика и заправка</span>
-            <span class="opt__price">назовём после бесплатного осмотра</span>
-          </label>
-          <label class="opt">
-            <input type="radio" name="service" value="tire-fitting" data-bookable="1" data-name="Шиномонтаж">
-            <span class="opt__name">Шиномонтаж</span>
-            <span class="opt__price">назовём после бесплатного осмотра</span>
-          </label>
-        </div>
-        <p class="opts__h">Эти работы — через бесплатный осмотр ходовой</p>
-        <div class="opts opts--quiet" role="radiogroup" aria-label="Работы через осмотр">
-          <label class="opt">
-            <input type="radio" name="service" value="chassis-repair" data-bookable="0" data-name="Ремонт ходовой и подвески">
+            <input type="radio" name="service" value="chassis-repair" data-name="Ремонт ходовой и подвески">
             <span class="opt__name">Ремонт ходовой и подвески</span>
             <span class="opt__price">назовём после бесплатного осмотра</span>
           </label>
           <label class="opt">
-            <input type="radio" name="service" value="steering" data-bookable="0" data-name="Ремонт рулевого управления">
+            <input type="radio" name="service" value="steering" data-name="Ремонт рулевого управления">
             <span class="opt__name">Ремонт рулевого управления</span>
             <span class="opt__price">назовём после бесплатного осмотра</span>
           </label>
           <label class="opt">
-            <input type="radio" name="service" value="timing-belt" data-bookable="0" data-name="Замена ГРМ">
+            <input type="radio" name="service" value="brakes" data-name="Тормозная система">
+            <span class="opt__name">Тормозная система</span>
+            <span class="opt__price">назовём после бесплатного осмотра</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="alignment" data-name="Развал-схождение">
+            <span class="opt__name">Развал-схождение</span>
+            <span class="opt__price">назовём после бесплатного осмотра</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="oil-change" data-name="Замена масла и фильтров">
+            <span class="opt__name">Замена масла и фильтров</span>
+            <span class="opt__price">работа бесплатно при покупке масла у нас</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="service-to" data-name="Техническое обслуживание">
+            <span class="opt__name">Техническое обслуживание</span>
+            <span class="opt__price">назовём после бесплатного осмотра</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="timing-belt" data-name="Замена ГРМ">
             <span class="opt__name">Замена ГРМ</span>
             <span class="opt__price">назовём после бесплатного осмотра</span>
           </label>
           <label class="opt">
-            <input type="radio" name="service" value="exhaust-welding" data-bookable="0" data-name="Сварка и выхлоп">
+            <input type="radio" name="service" value="computer-diag" data-name="Компьютерная диагностика">
+            <span class="opt__name">Компьютерная диагностика</span>
+            <span class="opt__price">назовём после бесплатного осмотра</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="ac-service" data-name="Кондиционер: диагностика и заправка">
+            <span class="opt__name">Кондиционер: диагностика и заправка</span>
+            <span class="opt__price">назовём после бесплатного осмотра</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="tire-fitting" data-name="Шиномонтаж">
+            <span class="opt__name">Шиномонтаж</span>
+            <span class="opt__price">назовём после бесплатного осмотра</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="service" value="exhaust-welding" data-name="Сварка и выхлоп">
             <span class="opt__name">Сварка и выхлоп</span>
             <span class="opt__price">назовём после бесплатного осмотра</span>
           </label>
           <label class="opt">
-            <input type="radio" name="service" value="engine-cooling" data-bookable="0" data-name="Двигатель и охлаждение">
+            <input type="radio" name="service" value="engine-cooling" data-name="Двигатель и охлаждение">
             <span class="opt__name">Двигатель и охлаждение</span>
             <span class="opt__price">назовём после бесплатного осмотра</span>
           </label>
         </div>
-        <div class="bnote" data-notbookable hidden>
-          <p><b data-nb-name></b> записываем через бесплатный осмотр: мастер посмотрит машину на подъёмнике, скажет, что нужно, и назовёт цену. Что вы хотите сделать, передадим в комментарии.</p>
-          <button type="button" class="btn btn--ink" data-to-inspect>Записаться на бесплатный осмотр ходовой</button>
+      </fieldset>
+
+      <fieldset class="bstep">
+        <legend><span class="bstep__no" aria-hidden="true">2</span><span class="bstep__h">Когда удобно</span></legend>
+        <div class="slots" role="radiogroup" aria-label="День">
+          <label class="slot"><input type="radio" name="day" value="" checked><span>Как можно скорее</span></label>
+          <label class="slot"><input type="radio" name="day" value="today"><span>Сегодня</span></label>
+          <label class="slot"><input type="radio" name="day" value="tomorrow"><span>Завтра</span></label>
+          <label class="slot"><input type="radio" name="day" value="date"><span>Другой день</span></label>
         </div>
+        <label class="field field--date" data-date-wrap hidden><span>Какой день</span><input type="date" name="date" data-date></label>
+        <p class="opts__h">Время дня</p>
+        <div class="slots" role="radiogroup" aria-label="Время дня">
+          <label class="slot"><input type="radio" name="when_part" value="any" checked><span>Любое</span></label>
+          <label class="slot"><input type="radio" name="when_part" value="morning"><span>Утром</span></label>
+          <label class="slot"><input type="radio" name="when_part" value="day"><span>Днём</span></label>
+          <label class="slot"><input type="radio" name="when_part" value="evening"><span>Вечером</span></label>
+        </div>
+        <p class="bstep__note" style="margin:16px 0 0">Точное время назовём по телефону: подберём под загрузку подъёмников.</p>
       </fieldset>
 
-      <fieldset class="bstep" data-step="2">
-        <legend><span class="bstep__no" aria-hidden="true">2</span><span class="bstep__h">Когда</span></legend>
-        <p class="bstep__note" data-slots-note role="status" aria-live="polite">Сначала выберите работу.</p>
-        <div class="slots" data-slots role="radiogroup" aria-label="Ближайшее свободное время"></div>
-        <label class="field field--date"><span>Или другой день</span><input type="date" name="date" data-date disabled></label>
-        <p class="bstep__note" data-day-note role="status" aria-live="polite"></p>
-        <div class="slots" data-day-slots role="radiogroup" aria-label="Время в выбранный день"></div>
-      </fieldset>
-
-      <fieldset class="bstep" data-step="3">
+      <fieldset class="bstep">
         <legend><span class="bstep__no" aria-hidden="true">3</span><span class="bstep__h">Контакты</span></legend>
         <div class="bfields">
           <label class="field"><span>Как к вам обращаться</span><input type="text" name="name" autocomplete="given-name" required maxlength="80"></label>
           <label class="field"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7" required maxlength="20"></label>
-          <label class="field"><span>Госномер <i>необязательно</i></span><input type="text" name="plate" autocomplete="off" maxlength="12" placeholder="А123ВС 102"></label>
-          <label class="field"><span>Машина <i>необязательно</i></span><input type="text" name="car" maxlength="80" placeholder="Марка, модель, год"></label>
-          <label class="field field--wide"><span>Что беспокоит <i>необязательно</i></span><textarea name="comment" rows="3" maxlength="1000" data-comment></textarea></label>
+          <label class="field field--wide"><span>Машина <i>необязательно</i></span><input type="text" name="car" maxlength="80" placeholder="Марка, модель, год"></label>
+          <label class="field field--wide"><span>Что беспокоит <i>необязательно</i></span><textarea name="comment" rows="3" maxlength="500" data-comment></textarea></label>
         </div>
         <div class="hp" aria-hidden="true"><label>Сайт <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="check"><input type="checkbox" name="consent_pd" required><span>Даю <a class="link" href="../soglasie/">согласие на обработку персональных данных</a> для записи в сервис. С <a class="link" href="../politika/">политикой обработки</a> ознакомлен. Обязательно.</span></label>
-        <label class="check"><input type="checkbox" name="consent_ads"><span>Согласен получать <a class="link" href="../soglasie-reklama/">рекламные сообщения</a> Sin Auto: акции и сезонные предложения. Необязательно, можно отказаться в любой момент.</span></label>
+        <label class="check"><input type="checkbox" name="consent_pd" required><span>Даю <a class="link" href="../soglasie/">согласие на обработку персональных данных</a>, чтобы сервис мог перезвонить и записать меня. С <a class="link" href="../politika/">политикой обработки</a> ознакомлен.</span></label>
         <div class="bsubmit">
-          <button class="btn btn--gold" type="submit" data-submit>Записаться</button>
-          <p class="bsum" data-summary></p>
+          <button class="btn btn--gold" type="submit" data-submit>Отправить заявку</button>
+          <p class="bsum">Перезвоним и подберём время. Каждый день с 10:00 до 20:00.</p>
         </div>
         <p class="form__note" data-note role="status" aria-live="polite"></p>
       </fieldset>
     </form>
 
     <section class="done" data-done hidden tabindex="-1" aria-labelledby="done-h">
-      <h2 class="done__h" id="done-h">Вы записаны</h2>
-      <p class="done__when" data-done-when></p>
+      <h2 class="done__h" id="done-h">Заявка принята</h2>
+      <p class="done__when done__when--text" data-done-promise></p>
       <p data-done-what></p>
-      <p>Ждём по адресу: Уфа, ул. Трамвайная, 15/4, рядом с рынком «Радуга». Если планы поменяются, позвоните <a class="link" href="tel:+79931339336">+7 993 133-93-36</a>.</p>
+      <p>Не хотите ждать звонка — напишите или позвоните сами: <a class="link" href="tel:+79931339336">+7 993 133-93-36</a>.</p>
       <div class="btns">
-        <a class="btn btn--gold" data-done-tg href="https://t.me/+79931339336" hidden>Получать напоминания в Telegram</a>
+        <a class="btn btn--gold" href="https://t.me/+79931339336">Написать в Telegram</a>
         <a class="btn btn--ghost" href="../kontakty/">Как проехать</a>
       </div>
-    </section>
-  </div>
+    </section>  </div>
 
   <aside class="zside" aria-label="О визите">
     <figure class="shot">
@@ -238,7 +242,7 @@
     <ul>
       <li><a href="../">Главная</a></li>
       <li><a href="../price/">Цены и услуги</a></li>
-      <li><a href="../zapis/">Запись онлайн</a></li>
+      <li><a href="../zapis/">Запись</a></li>
       <li><a href="../garantiya/">Гарантия</a></li>
       <li><a href="../kontakty/">Контакты и реквизиты</a></li>
     </ul>
@@ -270,6 +274,5 @@
   <a href="https://t.me/+79931339336">Telegram</a>
   <a class="dock__book" href="../zapis/">Записаться</a>
 </nav><script src="../site.js" defer></script>
-<script src="../zapis.js" defer></script>
-</body>
+<script src="../lead.js" defer></script></body>
 </html>

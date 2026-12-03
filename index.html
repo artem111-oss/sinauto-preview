@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/stock/lift.jpg">
 <!-- build:meta -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="box-api" content="demo">
+<meta name="box-api" content="">
 <meta name="box-hours" content="{&quot;week&quot;:[[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;],[&quot;10:00&quot;,&quot;20:00&quot;]],&quot;special&quot;:{}}">
 <link rel="stylesheet" href="pages.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "Sin Auto", "url": "https://artem111-oss.github.io/sinauto-preview/", "telephone": "+79931339336", "address": {"@type": "PostalAddress", "streetAddress": "ул. Трамвайная, 15/4", "addressLocality": "Уфа", "addressCountry": "RU"}, "geo": {"@type": "GeoCoordinates", "latitude": 54.800835, "longitude": 56.092322}, "openingHours": "Mo-Su 10:00-20:00"}</script>
@@ -45,7 +45,7 @@
       <ul class="menu__main">
         <li><a href="#top">Главная</a></li>
         <li><a href="price/">Цены и услуги</a></li>
-        <li><a href="zapis/">Запись онлайн</a></li>
+        <li><a href="zapis/">Запись</a></li>
         <li><a href="kontakty/">Контакты</a></li>
         <li><a href="garantiya/">Гарантия</a></li>
       </ul>
@@ -277,7 +277,9 @@
 <!-- 9. Запись -->
 <section class="book" id="book" aria-labelledby="book-h">
   <div class="wrap">
-    <h2 id="book-h" class="book__h">Запишитесь онлайн,<br>звонком или сообщением</h2>
+    <!-- build:book-h -->
+    <h2 id="book-h" class="book__h">Оставьте заявку,<br>позвоните или напишите</h2>
+<!-- /build:book-h -->
     <a class="book__phone" href="tel:+79931339336"><span>+7 993</span> <span>133-93-36</span></a>
     <div class="book__grid">
       <div class="book__where">
@@ -291,16 +293,20 @@
           <div><dt>Часы</dt><dd><!-- build:hours -->
 Каждый день с 10:00 до 20:00.
 <!-- /build:hours --> <span data-open-long></span></dd></div>
-          <div><dt>Запись</dt><dd>Онлайн — <a class="link" href="zapis/">выбрать работу и свободное время</a>. Или по телефону и в чате.</dd></div>
+          <!-- build:zapis-dd -->
+          <div><dt>Запись</dt><dd><a class="link" href="zapis/">Оставьте заявку</a> — перезвоним и подберём время. Или по телефону и в чате.</dd></div>
+<!-- /build:zapis-dd -->
           <div><dt>Цены</dt><dd><a class="link" href="price/">Прайс по всем работам</a>. Осмотр ходовой бесплатно.</dd></div>
         </dl>
       </div>
+      <!-- build:zapis-card -->
       <div class="form">
-        <h3>Запись онлайн</h3>
-        <p>Три шага: работа, время, контакты. Свободное время видно сразу.</p>
-        <a class="btn btn--ink" href="zapis/">Выбрать время</a>
+        <h3>Заявка на запись</h3>
+        <p>Напишите, что сделать и когда удобно. Перезвоним и подберём время.</p>
+        <a class="btn btn--ink" href="zapis/">Оставить заявку</a>
         <a class="link" href="kontakty/">Как проехать</a>
       </div>
+<!-- /build:zapis-card -->
     </div>
   </div>
 </section>
@@ -330,7 +336,7 @@
     <ul>
       <li><a href="#top">Главная</a></li>
       <li><a href="price/">Цены и услуги</a></li>
-      <li><a href="zapis/">Запись онлайн</a></li>
+      <li><a href="zapis/">Запись</a></li>
       <li><a href="garantiya/">Гарантия</a></li>
       <li><a href="kontakty/">Контакты и реквизиты</a></li>
     </ul>
@@ -356,7 +362,9 @@
 <!-- /build:foot-nav -->
   <div class="wrap foot__row">
     <p>Sin Auto, автосервис и автозапчасти. Уфа, Трамвайная, 15/4.</p>
-    <p class="foot__credit">Видео в макете временные, со стока Pexels. На их место встанет съёмка в боксе Sin Auto.</p>
+    <!-- build:credit -->
+<p class="foot__credit">Видео в макете временные, со стока Pexels. На их место встанет съёмка в боксе Sin Auto.</p>
+<!-- /build:credit -->
   </div>
 </footer>
 

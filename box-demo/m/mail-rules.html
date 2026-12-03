@@ -23,7 +23,7 @@
     <nav class="nav" aria-label="Разделы">
       <a href="../m/today.html" >Сегодня</a>
       
-      <a href="../m/admin.html" >Дела <span class="nav__badge" aria-label="6 ждут">6</span></a>
+      <a href="../m/admin.html" >Дела</a>
       <a href="../m/clients.html" >Клиенты</a>
       <a href="../m/mail-queue.html" aria-current="page">Рассылки</a>
       <a href="../m/stats.html" >Сводка</a>
@@ -70,14 +70,14 @@
     </div>
     
     <div class="card">
-      <div class="row row--between"><h3>Напоминание о записи</h3></div>
+      <div class="row row--between"><h3>Напоминание о записи</h3><span class="small muted">в очереди: 2</span></div>
       <label class="check"><input type="checkbox" name="reminder_21h_on" value="1" checked> Включено</label>
       <label for="r-reminder_21h">За сколько часов до записи</label>
       <div class="mnum"><input id="r-reminder_21h" type="number" inputmode="numeric" name="reminder_21h_hours" value="21" min="3" max="72" required><span>ч</span></div>
     </div>
     
     <div class="card">
-      <div class="row row--between"><h3>Второе напоминание</h3><span class="small muted">в очереди: 2</span></div>
+      <div class="row row--between"><h3>Второе напоминание</h3><span class="small muted">в очереди: 4</span></div>
       <label class="check"><input type="checkbox" name="reminder_2h_on" value="1" checked> Включено</label>
       <label for="r-reminder_2h">За сколько часов до записи</label>
       <div class="mnum"><input id="r-reminder_2h" type="number" inputmode="numeric" name="reminder_2h_hours" value="2" min="1" max="12" required><span>ч</span></div>
@@ -93,14 +93,14 @@
     </div>
     
     <div class="card">
-      <div class="row row--between"><h3>«Как машина?»</h3></div>
+      <div class="row row--between"><h3>«Как машина?»</h3><span class="small muted">в очереди: 1</span></div>
       <label class="check"><input type="checkbox" name="howcar_on" value="1" checked> Включено</label>
       <label for="r-howcar">Через</label>
       <div class="mnum"><input id="r-howcar" type="number" inputmode="numeric" name="howcar_days" value="1" min="1" max="30" required><span>дн. после выдачи</span></div>
     </div>
     
     <div class="card">
-      <div class="row row--between"><h3>Просьба об отзыве</h3></div>
+      <div class="row row--between"><h3>Просьба об отзыве</h3><span class="small muted">в очереди: 1</span></div>
       <label class="check"><input type="checkbox" name="review_on" value="1" checked> Включено</label>
       <label for="r-review">Через</label>
       <div class="mnum"><input id="r-review" type="number" inputmode="numeric" name="review_days" value="2" min="1" max="60" required><span>дн. после выдачи</span></div>

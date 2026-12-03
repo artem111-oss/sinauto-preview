@@ -23,7 +23,7 @@
     <nav class="nav" aria-label="Разделы">
       <a href="../m/today.html" >Сегодня</a>
       
-      <a href="../m/admin.html" >Дела <span class="nav__badge" aria-label="6 ждут">6</span></a>
+      <a href="../m/admin.html" >Дела</a>
       <a href="../m/clients.html" aria-current="page">Клиенты</a>
       <a href="../m/mail-queue.html" >Рассылки</a>
       <a href="../m/stats.html" >Сводка</a>
@@ -43,7 +43,7 @@
   
   
   <span class="badge">нет мессенджера — звонок</span>
-  <span class="muted">клиент с 09.11.2026</span>
+  <span class="muted">клиент с 26.11.2026</span>
 </p>
 
 
@@ -142,7 +142,7 @@
 
 <div class="card">
   <div class="row row--between"><strong>Амортизаторы и пружины</strong><span class="small mono">3 200 ₽</span></div>
-  <div class="small muted"><span class="plate">О707ОО102</span> · отложили 09.11.2026</div>
+  <div class="small muted"><span class="plate">О707ОО102</span> · отложили 26.11.2026</div>
   <a class="btn btn--block" href="../m/admin.html#book" style="margin-top:8px">Записать на эту работу</a>
 </div>
 
@@ -151,13 +151,13 @@
 
 <div class="card">
   <div class="row row--between">
-    <strong>09.11.2026 · <span class="plate">О707ОО102</span></strong>
+    <strong>26.11.2026 · <span class="plate">О707ОО102</span></strong>
     <span class="badge badge--green">Выдана</span>
   </div>
   <div class="small muted">Согласовано 1 800 ₽ · 120 300 км</div>
   <div class="btns" style="margin-top:8px">
     <a class="btn" href="../m/visit-closed.html">Карточка визита</a>
-    <a class="btn btn--ghost" href="http://localhost:8765/r/5efB5VenMFZMwJwHPFLZk4PRF3H4EZJK" target="_blank" rel="noopener">Отчёт клиента</a>
+    <a class="btn btn--ghost" href="http://localhost:8765/r/wf-Hzh7smLy4AxVqoqUk9MiQMH1fqaBC" target="_blank" rel="noopener">Отчёт клиента</a>
   </div>
 </div>
 
@@ -166,10 +166,84 @@
 <h3 class="muted" style="margin:6px 0">Запланировано</h3>
 
 <div class="card">
-  <div class="row row--between"><strong>Отложенные работы</strong><span class="small mono">Пн, 23 ноября 19:14</span></div>
+  <div class="row row--between"><strong>Машина принята</strong><span class="small mono">Пт, 27 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Приняли машину О707ОО102. Сейчас осмотрим и пришлём отчёт с фото.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Отчёт и смета</strong><span class="small mono">Пт, 27 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Осмотр О707ОО102 готов. Нашли: срочно — 1, можно позже — 1.
+Отчёт с фото и сметой: http://localhost:8765/r/wf-Hzh7smLy4AxVqoqUk9MiQMH1fqaBC
+Отметьте, что делаем сейчас, а что позже.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Машина в работе</strong><span class="small mono">Пт, 27 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Начали работы по О707ОО102.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Машина готова</strong><span class="small mono">Пт, 27 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Машина О707ОО102 готова, можно забирать. К оплате: 1 800 ₽. Работаем до 20:00.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Машина выдана</strong><span class="small mono">Пт, 27 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Спасибо, что приехали в Sin Auto! Список работ по О707ОО102: http://localhost:8765/r/wf-Hzh7smLy4AxVqoqUk9MiQMH1fqaBC</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Как машина?</strong><span class="small mono">Сб, 28 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Как О707ОО102 после ремонта? Если что-то не так — скажите, разберёмся.</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Просьба об отзыве</strong><span class="small mono">Вс, 29 ноября 09:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Если вам у нас понравилось, оставьте, пожалуйста, отзыв — он помогает другим водителям найти сервис.
+Яндекс Карты: https://yandex.ru/maps/org/sin_avto/22664543317/reviews/
+2ГИС: https://2gis.ru/ufa/firm/70000001102839274/tab/reviews</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Отложенные работы</strong><span class="small mono">Пт, 11 декабря 09:00</span></div>
   <div class="small muted">запланировано</div>
   <details><summary>Текст</summary><p class="cs-text small">Две недели назад по О707ОО102 отложили: Амортизаторы и пружины.
-Отчёт с фото: http://localhost:8765/r/5efB5VenMFZMwJwHPFLZk4PRF3H4EZJK
+Отчёт с фото: http://localhost:8765/r/wf-Hzh7smLy4AxVqoqUk9MiQMH1fqaBC
 Записаться: +7 993 133-93-36.</p></details>
   <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
     <input type="hidden" name="confirm" value="1">
@@ -179,60 +253,13 @@
 
 <h3 class="muted" style="margin:14px 0 6px">Было</h3>
 
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Просьба об отзыве</strong> · <span class="mono">Ср, 11 ноября 19:14</span></div>
-    <div class="small muted">не отправлено: у клиента нет мессенджера</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Как машина?</strong> · <span class="mono">Вт, 10 ноября 19:14</span></div>
-    <div class="small muted">не отправлено: у клиента нет мессенджера</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Машина выдана</strong> · <span class="mono">Пн, 9 ноября 19:14</span></div>
-    <div class="small muted">не отправлено: у клиента нет мессенджера</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Машина готова</strong> · <span class="mono">Пн, 9 ноября 18:14</span></div>
-    <div class="small muted">не отправлено: сообщение стало ненужным</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Машина в работе</strong> · <span class="mono">Пн, 9 ноября 16:14</span></div>
-    <div class="small muted">не отправлено: сообщение стало ненужным</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Отчёт и смета</strong> · <span class="mono">Пн, 9 ноября 16:14</span></div>
-    <div class="small muted">не отправлено: сообщение стало ненужным</div>
-  </div>
-</div>
-
-<div class="cs-line">
-  <div class="grow">
-    <div class="small"><strong>Машина принята</strong> · <span class="mono">Пн, 9 ноября 16:14</span></div>
-    <div class="small muted">не отправлено: сообщение стало ненужным</div>
-  </div>
-</div>
+<p class="empty">Сообщений не было.</p>
 
 
 <h2 id="consents">Журнал согласий</h2>
 
 <div class="cs-line small">
-  <span>09.11.2026 16:14 · Персональные данные · администратор</span>
+  <span>26.11.2026 23:50 · Персональные данные · администратор</span>
   <span class="badge badge--green">дано</span>
 </div>
 

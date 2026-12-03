@@ -23,7 +23,7 @@
     <nav class="nav" aria-label="Разделы">
       <a href="../m/today.html" >Сегодня</a>
       
-      <a href="../m/admin.html" >Дела <span class="nav__badge" aria-label="6 ждут">6</span></a>
+      <a href="../m/admin.html" >Дела</a>
       <a href="../m/clients.html" aria-current="page">Клиенты</a>
       <a href="../m/mail-queue.html" >Рассылки</a>
       <a href="../m/stats.html" >Сводка</a>
@@ -43,7 +43,7 @@
   
   
   <span class="badge">нет мессенджера — звонок</span>
-  <span class="muted">клиент с 16.11.2026</span>
+  <span class="muted">клиент с 03.12.2026</span>
 </p>
 
 
@@ -135,7 +135,7 @@
 <h2 id="bookings">Записи</h2>
 
 <div class="card">
-  <div class="row row--between"><strong>Завтра 12:00</strong><span class="badge ">подтверждена</span></div>
+  <div class="row row--between"><strong>Сб, 5 декабря 12:00</strong><span class="badge ">подтверждена</span></div>
   <div class="small">Развал-схождение · <span class="plate">В202ВВ102</span> · телефон</div>
 </div>
 
@@ -155,7 +155,19 @@
 <h3 class="muted" style="margin:6px 0">Запланировано</h3>
 
 <div class="card">
-  <div class="row row--between"><strong>Напоминание за 2 часа</strong><span class="small mono">Завтра 10:00</span></div>
+  <div class="row row--between"><strong>Напоминание накануне</strong><span class="small mono">Завтра 15:00</span></div>
+  <div class="small muted">запланировано</div>
+  <details><summary>Текст</summary><p class="cs-text small">Напоминаем: ждём вас завтра в 12:00 — Развал-схождение.
+Адрес: ул. Трамвайная, 15/4 (рядом с рынком «Радуга»).
+Если планы поменялись, нажмите «Перенести» или «Отменить».</p></details>
+  <form method="post" action="#demo" data-confirm="Отменить это сообщение?">
+    <input type="hidden" name="confirm" value="1">
+    <button class="btn btn--danger btn--block" type="submit">Отменить</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="row row--between"><strong>Напоминание за 2 часа</strong><span class="small mono">Сб, 5 декабря 10:00</span></div>
   <div class="small muted">запланировано</div>
   <details><summary>Текст</summary><p class="cs-text small">Ждём вас сегодня в 12:00: ул. Трамвайная, 15/4 (рядом с рынком «Радуга»). Телефон: +7 993 133-93-36.</p></details>
   <form method="post" action="#demo" data-confirm="Отменить это сообщение?">

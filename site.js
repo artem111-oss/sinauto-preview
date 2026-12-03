@@ -186,4 +186,36 @@
       note.textContent = 'Форма пока не подключена к сервису. Позвоните или напишите в Telegram: +7 993 133-93-36.';
     });
   }
+
+  /* --- Метрика: цели и уведомление о cookies (только в боевой сборке, где есть <meta name="box-metrika">) --- */
+  const mId = +(($('meta[name="box-metrika"]') || {}).content || 0);
+  if (mId) {
+    const goal = (name) => { try { if (window.ym) window.ym(mId, 'reachGoal', name); } catch (e) { /* без Метрики сайт работает */ } };
+    d.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      const h = a.getAttribute('href');
+      if (h.startsWith('tel:')) goal('phone_click');
+      else if (/t\.me\//.test(h)) goal('tg_click');
+      else if (/max\.ru\//.test(h)) goal('max_click');
+    }, true);
+    if (/\/zapis\/?$/.test(location.pathname)) goal('zapis_open');
+
+    let seen = false;
+    try { seen = localStorage.getItem('sa-cookies') === '1'; } catch (e) { seen = false; }
+    if (!seen) {
+      const root = location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).length;
+      const bar = d.createElement('div');
+      bar.className = 'cookies';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Cookies');
+      bar.innerHTML = '<p>Сайт использует cookies и Яндекс Метрику, чтобы понимать, что людям удобно. '
+        + '<a href="' + '../'.repeat(root) + 'politika/">Подробнее</a></p><button type="button" class="btn btn--gold">Понятно</button>';
+      bar.querySelector('button').addEventListener('click', () => {
+        try { localStorage.setItem('sa-cookies', '1'); } catch (e) { /* в приватном окне спросим снова */ }
+        bar.remove();
+      });
+      d.body.appendChild(bar);
+    }
+  }
 })();
