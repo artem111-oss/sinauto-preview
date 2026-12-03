@@ -94,7 +94,7 @@
   /* --- слово: текст проявляется по мере прокрутки --- */
   const say = $('[data-say]');
   if (say && motion) {
-    say.innerHTML = say.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(' ');
+    say.innerHTML = say.textContent.trim().split(/[ \t\r\n]+/).map((w) => `<span>${w}</span>`).join(' ');   // \s делил бы и по неразрывному пробелу: «с ней» и «о чём» рвались бы по строкам
     gsap.to($$('span', say), { opacity: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: say, start: 'top 82%', end: 'bottom 52%', scrub: 0.4 } });
   }
 
@@ -143,7 +143,7 @@
     gsap.to('.reviews__num', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.reviews', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('[data-crew] video', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-crew]', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     gsap.from('[data-crew] h2', { yPercent: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '[data-crew]', start: 'top 45%' } });
-    gsap.from('.foot__mark', { yPercent: 28, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    gsap.from('.foot__sign img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     gsap.from('.book__phone span', { yPercent: 105, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.book__phone', start: 'top 88%' } });
     addEventListener('load', () => ScrollTrigger.refresh());
   }

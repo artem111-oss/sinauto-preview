@@ -127,7 +127,7 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 
 /* ---------- 2. слово ---------- */
 .say { padding: clamp(96px, 16vw, 220px) 0; }
-.say__text { max-width: 21em; font: 500 clamp(1.7rem, 4.3vw, 4.1rem)/1.14 var(--f-text); letter-spacing: -0.02em; }
+.say__text { max-width: 21em; font: 500 clamp(1.7rem, 4.3vw, 3.92rem)/1.14 var(--f-text); letter-spacing: -0.02em; }
 .motion .say__text span { opacity: 0.16; }
 
 /* ---------- 3. ленты ---------- */
@@ -212,19 +212,23 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 .crew__film figcaption { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: clamp(20px, 4vw, 56px); display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .crew__film h2 { font-size: clamp(3.4rem, 11vw, 11rem); line-height: 0.86; }
 .crew__film p { max-width: 34ch; padding-bottom: 0.6vw; }
-.crew__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 5vw, 80px); padding-block: clamp(48px, 7vw, 100px); }
+.crew__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.5fr); align-items: start; gap: 24px; padding-block: clamp(48px, 7vw, 100px); }
 .crew__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .crew__facts div { padding-top: 16px; border-top: 1px solid var(--c-line); }
 .crew__facts dt { font: 800 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; color: var(--c-gold); }
 .crew__facts dd { margin-top: 8px; font-size: 15px; color: var(--c-muted); }
-.crew__coffee { display: flex; align-items: flex-end; gap: 16px; }
-.crew__coffee .crop { position: relative; inset: auto; flex: none; width: 150px; aspect-ratio: 4 / 5; }
-.crew__coffee figcaption { max-width: 26ch; font-size: 14px; color: var(--c-muted); }
+/* клиентская комната — четвёртая колонка той же строки: та же линия сверху, заголовок в рост дат, кадр справа от текста */
+.crew__coffee { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 20px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+.crew__coffee .crop { position: relative; inset: auto; grid-column: 2; grid-row: 1; width: 112px; aspect-ratio: 4 / 5; }
+.crew__coffee figcaption { grid-column: 1; grid-row: 1; font-size: 15px; color: var(--c-muted); }
+.crew__coffee b { display: block; margin-bottom: 8px; font: 800 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; color: var(--c-gold); }
 
 /* ---------- 9. запись ---------- */
 .book { background: var(--c-gold); color: var(--c-ink); padding: clamp(64px, 8vw, 120px) 0 clamp(64px, 8vw, 110px); }
 .book__h { font-size: clamp(2.2rem, 4vw, 3.8rem); }
-.book__phone { display: block; margin: 0.06em 0 0.14em -0.02em; font: 800 clamp(4.4rem, 15.6vw, 15.5rem)/0.84 var(--f-display); text-decoration: none; white-space: nowrap; overflow: hidden; }
+.book > .wrap { container-type: inline-size; }
+/* номер целиком в ширину колонки: строка «+7 993 133-93-36» шириной 5,67 кегля, поэтому кегль — доля ширины колонки (cqw) */
+.book__phone { display: block; margin: 0.06em 0 0.14em -0.02em; font: 800 clamp(4.4rem, 15.6vw, 14.4rem)/0.84 var(--f-display); font-size: min(17.3cqw, 15.5rem); text-decoration: none; white-space: nowrap; overflow-x: visible; overflow-y: clip; }
 .book__phone span { display: inline-block; }
 .book__phone:hover { color: var(--c-bone); }
 .book__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
@@ -260,7 +264,9 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 
 /* ---------- подвал ---------- */
 .foot { overflow: hidden; padding-bottom: 28px; }
-.foot__mark { font: 800 31vw/0.8 var(--f-display); text-transform: uppercase; text-align: center; white-space: nowrap; color: var(--c-bg-2); -webkit-text-stroke: 1px var(--c-line); padding-top: 4vw; }
+/* вывеска в подвале: сгенерированный кадр (assets/stock/sign.jpg), края кадра уведены в чёрный; screen — чёрное кадра не видно на фоне */
+.foot__sign { padding-top: clamp(4px, 1.4vw, 20px); }
+.foot__sign img { display: block; width: min(100%, max(360px, 66vw), 960px); height: auto; margin-inline: auto; mix-blend-mode: screen; }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--c-line); font-size: 14px; color: var(--c-muted); }
 .foot__row ul { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .foot__row a { color: var(--c-text); text-underline-offset: 0.25em; }
@@ -353,12 +359,12 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
   .crew__film h2 { font-size: 21vw; }
   .crew__film p { font-size: 15px; }
   .crew__row, .crew__facts { grid-template-columns: minmax(0, 1fr); }
-  .crew__row { padding-block: 40px 56px; gap: 32px; }
+  .crew__row { padding-block: 40px 56px; gap: 18px; }
   .crew__facts { gap: 18px; }
-  .crew__coffee .crop { width: 120px; }
+  .crew__coffee .crop { width: 104px; }
 
   .book { padding: 56px 0 48px; }
-  .book__phone { font-size: clamp(4.6rem, 27vw, 9rem); white-space: normal; }
+  .book__phone { font-size: clamp(4.6rem, 27vw, 9rem); font-size: min(29cqw, 9rem); white-space: normal; }
   .book__phone span { display: block; }
   .book__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .btns .btn { flex: 1 1 40%; min-height: 56px; padding: 0 14px; }
