@@ -60,7 +60,7 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 
 /* ---------- кнопки ---------- */
 /* переносы строк: в абзацах последнее слово не остаётся в строке одно; телефон и цена не рвутся */
-p, li, dd, figcaption, blockquote, td, th, label { text-wrap: pretty; }
+:where(p, li, dd, figcaption, blockquote, td, th, label) { text-wrap: pretty; }
 :where(a[href^="tel:"]) { white-space: nowrap; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; white-space: nowrap; border: 1.5px solid transparent; font: 600 16px/1 var(--f-text); text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
 .btn:active { transform: translateY(1px); }
@@ -241,6 +241,22 @@ p, li, dd, figcaption, blockquote, td, th, label { text-wrap: pretty; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; }
 .check input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--c-ink); }
 .form__note { min-height: 1.4em; font-size: 14px; font-weight: 500; }
+
+/* ---------- текст по ширине ---------- */
+/* На экранах от 1024px абзацы выровнены по обоим краям, слова не переносятся. Большие пробелы убирает site.js: если
+   браузерная разбивка на строки даёт широкие пробелы, скрипт разбивает абзац сам (строка — span[data-ln] со своим
+   трекингом). Здесь обычный перенос строк вместо pretty: pretty укорачивает предпоследние строки, и выключка
+   растягивает их. Абзац, который выровнять не вышло, скрипт возвращает к левому краю: data-fit="left".
+   На телефоне и в узких карточках (.steps4) в строке 4–5 слов: без переноса слов 40 % абзацев выходят с дырами,
+   поэтому там левый край.
+   Крупная фраза .say__text и заголовки — тоже по левому краю. Правила в :where: своё выравнивание блока их перекрывает. */
+:where(.zero__text p, .works__more, .step > p, .crew__film figcaption p, .phead__lead, .prices__short,
+  .pricelist__note, .parts__intro, .split__intro, .part__text, .grm__text, .prose p:not(.doc__stub), .doc__body li, .band__head p) { --just: 1; }
+@media (min-width: 1024px) {
+  :where([data-just]) { text-align: justify; text-wrap: wrap; }
+  [data-ln] { white-space: nowrap; }
+  [data-fit="left"] { text-align: start; text-wrap: pretty; }
+}
 
 /* ---------- подвал ---------- */
 .foot { overflow: hidden; padding-bottom: 28px; }

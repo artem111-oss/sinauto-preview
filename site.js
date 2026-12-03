@@ -218,4 +218,164 @@
       d.body.appendChild(bar);
     }
   }
+
+  /* --- текст по ширине без больших пробелов ---
+     Блоки помечает CSS (--just: 1 и text-align: justify). Слова не переносятся. Скрипт меряет пробелы в строках абзаца
+     (в em от кегля). Если самый широкий больше нормы, абзац разбивается на строки заново: из всех разбивок выбирается
+     та, где пробелы ближе всего к обычным, а остаток места строки уходит в её трекинг (от −3 до +4,5 %). Каждая строка —
+     span[data-ln] без переноса внутри. Не нашлось разбивки без широких пробелов — абзац встаёт по левому краю.
+     Расчёт повторяется, когда меняется ширина блока. */
+  {
+    const NBSP = String.fromCharCode(160);
+    const GAP_OK = 0.5, GAP_LINE = 0.42;
+    const LIMITS = [{ gap: 0.6, min: -0.03, max: 0.045 }, { gap: 0.68, min: -0.035, max: 0.055 }];   // обычные допуски и запасные
+    const textNodes = (el) => { const w = d.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = []; let n; while ((n = w.nextNode())) out.push(n); return out; };
+    const glue = (el) => {                                 // последнее короткое слово абзаца не остаётся в строке одно
+      const last = textNodes(el).filter((n) => n.data.trim()).pop();
+      const m = last && last.data.match(/^([\s\S]*\S) (\S{1,12})(\s*)$/);
+      if (m) last.data = m[1] + NBSP + m[2] + m[3];
+    };
+    const range = d.createRange();
+    const rect = (n, a, b) => { range.setStart(n, a); range.setEnd(n, b); return range.getBoundingClientRect(); };
+    const isBreak = (c) => c === 32 || c === 10 || c === 9 || c === 13;      // пробел, по которому строка может перейти
+    const isSpace = (c) => c === 160 || isBreak(c);
+    const sq = (x) => x * x;
+    const scan = (el, fs) => {                             // строки абзаца, кроме последней: самый широкий пробел в em
+      const lines = [];
+      const line = (top) => { let L = lines.find((x) => Math.abs(x.top - top) < fs * 0.6); if (!L) { L = { top, g: 0 }; lines.push(L); } return L; };
+      for (const n of textNodes(el)) {
+        const t = n.data;
+        for (let i = 0; i < t.length;) {
+          const sp = isSpace(t.charCodeAt(i));
+          let j = i + 1;
+          while (j < t.length && isSpace(t.charCodeAt(j)) === sp) j++;
+          if (!sp) { const r = rect(n, i, i + 1); if (r.height) line(r.top); }
+          else for (let k = i; k < j; k++) { const r = rect(n, k, k + 1); if (r.width > 0.5) { const L = line(r.top); if (r.width / fs > L.g) L.g = r.width / fs; } }
+          i = j;
+        }
+      }
+      lines.sort((a, b) => a.top - b.top).pop();           // последняя строка не выключается
+      return lines;
+    };
+    const unwrap = (el) => {
+      const spans = $$('span[data-ln]', el);
+      if (!spans.length) return;
+      spans.forEach((x) => x.replaceWith(d.createTextNode(x.textContent)));
+      el.normalize();
+    };
+    const compose = (el, fs, base, W, lim) => {            // своя разбивка на строки; возвращает число строк или 0
+      const words = [];                                    // слово: куски в текстовых узлах, края, число знаков и неразрывных пробелов
+      let cur = null, gap = null;
+      for (const n of textNodes(el)) {
+        const t = n.data;
+        for (let i = 0; i < t.length;) {
+          const br = isBreak(t.charCodeAt(i));
+          let j = i + 1;
+          while (j < t.length && isBreak(t.charCodeAt(j)) === br) j++;
+          if (br) { if (cur && !gap) gap = { n, a: i, b: i + 1 }; cur = null; }
+          else {
+            if (!cur) { cur = { segs: [], glyphs: 0, nb: 0 }; words.push(cur); }
+            cur.segs.push({ n, a: i, b: j }); cur.glyphs += j - i;
+            for (let k = i; k < j; k++) if (t.charCodeAt(k) === 160) cur.nb++;
+          }
+          i = j;
+        }
+      }
+      if (words.length < 4 || !gap) return 0;
+      el.style.whiteSpace = 'nowrap';                      // в одну строку: края слов и ширина пробела без выключки
+      for (const w of words) { const a = w.segs[0], b = w.segs[w.segs.length - 1]; w.x = rect(a.n, a.a, a.a + 1).left; w.r = rect(b.n, b.b - 1, b.b).right; }
+      const s0 = rect(gap.n, gap.a, gap.b).width;
+      el.style.whiteSpace = '';
+      const m = words.length, INF = 1e9, room = W - 0.75;
+      const cost = new Array(m + 1).fill(INF), prev = new Array(m + 1).fill(-1), lsOf = new Array(m + 1).fill(0);
+      cost[0] = 0;
+      for (let j = 1; j <= m; j++) {                       // лучшая разбивка слов 0…j−1, если строка кончается перед словом j
+        let G = -1, n = -1;                                // число знаков и растяжимых пробелов в строке
+        for (let i = j - 1; i >= 0; i--) {
+          const w = words[i];
+          G += w.glyphs + 1; n += 1 + w.nb;
+          const N = words[j - 1].r - w.x;                  // ширина строки без выключки
+          if (N + lim.min * G * fs > room) break;          // не влезет даже с ужатием
+          if (cost[i] >= INF) continue;
+          const free = room - N;
+          let ls = 0, c;
+          if (free < 0) { ls = (free - 1) / Math.max(1, G - 4) / fs; if (ls < lim.min) continue; c = sq(ls / lim.min) * 1.5 + 0.1; }   // ужать строку, с запасом на стыки кусков
+          else if (j === m) c = 0;                                                         // последняя строка — как есть
+          else if (!n) { ls = free / G / fs; if (ls > lim.max) continue; c = sq(ls / lim.max) * 2; }   // одно слово: только если заполняет строку
+          else {
+            let g = (s0 + free / n) / fs;
+            if (g > GAP_OK) { ls = Math.min(lim.max, (g - GAP_LINE) * n / G); g += ls - ls * G / n; if (g > lim.gap) continue; }
+            c = sq((g - s0 / fs) / 0.2) + sq(ls / lim.max);
+          }
+          if (cost[i] + c < cost[j]) { cost[j] = cost[i] + c; prev[j] = i; lsOf[j] = ls; }
+        }
+      }
+      if (cost[m] >= INF) return 0;
+      let count = 0;
+      for (let j = m; j > 0; j = prev[j], count++) {       // оборачиваем строки с конца, чтобы не сбить позиции в узлах
+        const byNode = new Map();
+        for (let k = prev[j]; k < j; k++) for (const s of words[k].segs) { const r = byNode.get(s.n); if (r) r.b = s.b; else byNode.set(s.n, { n: s.n, a: s.a, b: s.b }); }
+        for (const s of [...byNode.values()].reverse()) {
+          const mid = s.a ? s.n.splitText(s.a) : s.n;
+          if (s.b - s.a < mid.length) mid.splitText(s.b - s.a);
+          const span = d.createElement('span');
+          span.setAttribute('data-ln', '');
+          if (lsOf[j]) span.style.letterSpacing = (base + lsOf[j]).toFixed(4) + 'em';
+          mid.replaceWith(span); span.appendChild(mid);
+        }
+      }
+      return count;
+    };
+    const fit = (el) => {
+      unwrap(el);
+      el.removeAttribute('data-fit');
+      if (!el.offsetParent) return;
+      const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16;
+      if (cs.textAlign !== 'justify') return;
+      const worst = () => Math.max(0, ...scan(el, fs).map((L) => L.g));
+      if (worst() <= GAP_OK) return;                       // браузер справился сам
+      const px = (v) => parseFloat(v) || 0;
+      const W = el.getBoundingClientRect().width - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+      const plain = !$$('*', el).some((c) => c.tagName === 'BR' || getComputedStyle(c).display !== 'inline');   // только строчные вложения
+      for (const lim of plain ? LIMITS : []) {
+        const n = compose(el, fs, px(cs.letterSpacing) / fs, W, lim);
+        if (n && scan(el, fs).length === n - 1 && worst() <= lim.gap + 0.03) { el.setAttribute('data-fit', 'lines'); return; }
+        unwrap(el);
+      }
+      el.setAttribute('data-fit', 'left');
+    };
+    const marked = (el) => !!el && getComputedStyle(el).getPropertyValue('--just').trim() === '1';
+    const just = $$('p, li, span').filter((el) => marked(el) && !marked(el.parentElement));
+    if (just.length) {
+      just.forEach((el) => { glue(el); el.setAttribute('data-just', ''); });
+      let queue = [], timer = 0, spent = 0, height = root.scrollHeight;
+      const width = (el) => Math.round(el.getBoundingClientRect().width);
+      const pump = () => {                                 // порциями, чтобы не подвешивать страницу
+        timer = 0;
+        const t0 = performance.now();
+        while (queue.length && performance.now() - t0 < 12) { const el = queue.shift(); fit(el); el._w = width(el); }
+        spent += performance.now() - t0;
+        if (queue.length) { timer = setTimeout(pump, 0); return; }
+        root.setAttribute('data-just-ms', Math.round(spent));
+        if (motion && root.scrollHeight !== height) { height = root.scrollHeight; ScrollTrigger.refresh(); }   // высота страницы изменилась
+      };
+      const start = () => {
+        queue = just.slice(); pump();                      // первый проход сразу: в фоновой вкладке наблюдатель молчит
+        if (!('ResizeObserver' in window)) return;
+        const ro = new ResizeObserver((entries) => {       // скрытый блок показали или у блока сменилась ширина
+          for (const e of entries) {
+            if (width(e.target) === e.target._w) continue;
+            if (!queue.includes(e.target)) queue.push(e.target);
+          }
+          if (queue.length && !timer) { root.removeAttribute('data-just-ms'); timer = setTimeout(pump, 0); }
+        });
+        just.forEach((el) => ro.observe(el));
+        if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', () => {   // шрифт догрузился позже — ширины слов другие
+          just.forEach((el) => { if (!queue.includes(el)) queue.push(el); });
+          if (!timer) { root.removeAttribute('data-just-ms'); timer = setTimeout(pump, 0); }
+        });
+      };
+      (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(start);
+    }
+  }
 })();
