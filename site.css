@@ -47,6 +47,7 @@ img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 .wrap { width: min(100% - 2 * var(--gut), var(--wrap)); margin-inline: auto; }
+.nw { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; left: 16px; top: 16px; z-index: 100; padding: 10px 16px; background: var(--c-gold); color: var(--c-ink); font-weight: 600; text-decoration: none; transform: translateY(-200%); }
 .skip:focus-visible { transform: none; }
@@ -185,20 +186,28 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 .visit__progress { flex: none; width: min(280px, 30vw); height: 2px; margin-bottom: 14px; background: var(--c-line-ink); }
 .visit__progress i { display: block; height: 100%; background: var(--c-ink); transform: scaleX(0.25); transform-origin: left; }
 .visit__track { display: flex; width: max-content; padding: 0 22vw 0 var(--edge); will-change: transform; }
-.step { position: relative; flex: none; width: min(56vw, 760px); padding: 0 clamp(24px, 4vw, 64px) 0 clamp(20px, 2.4vw, 36px); border-left: 1px solid var(--c-line-ink); }
+.step { position: relative; flex: none; width: min(58vw, 830px); padding: 0 clamp(24px, 4vw, 64px) 0 clamp(20px, 2.4vw, 36px); border-left: 1px solid var(--c-line-ink); }
 .step__no { display: block; margin-bottom: -0.12em; font: 800 clamp(9rem, 34svh, 22rem)/0.8 var(--f-display); color: var(--c-bone-2); -webkit-text-stroke: 3px var(--c-ink); paint-order: stroke fill; }
 .step h3 { position: relative; font-size: clamp(3rem, 6.4vw, 6.2rem); line-height: 0.9; margin-bottom: 16px; }
-.step > p { max-width: 62ch; color: var(--c-ink-2); }
+.step > p { color: var(--c-ink-2); }
 .step blockquote { margin-top: clamp(16px, 3svh, 32px); max-width: 62ch; }
 .step blockquote p { font-weight: 500; line-height: 1.4; }
 .step blockquote footer { margin-top: 8px; font: 400 12px/1.4 var(--f-mono); color: var(--c-ink-2); }
 
 /* ---------- 7. отзывы ---------- */
 .reviews { padding: clamp(72px, 10vw, 150px) 0 clamp(80px, 11vw, 160px); overflow: hidden; }
-.reviews__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(40px, 6vw, 90px); }
+.reviews__top { display: flex; align-items: flex-end; gap: clamp(32px, 5vw, 88px); margin-bottom: clamp(40px, 6vw, 90px); }
 .reviews__num { font: 800 clamp(11rem, 36vw, 32rem)/0.74 var(--f-display); color: var(--c-gold); margin-left: -0.03em; }
-.reviews__meta { max-width: 38ch; padding-bottom: 1.2vw; font-size: 15px; color: var(--c-muted); }
-.reviews__meta .link { display: inline-block; margin-top: 14px; color: var(--c-text); }
+.reviews__side { flex: 1; min-width: 0; padding-bottom: 1.2vw; }
+.reviews__stars { display: flex; gap: clamp(6px, 1vw, 16px); color: var(--c-gold); }
+.reviews__stars svg { flex: 1 1 0; min-width: 0; max-width: 104px; height: auto; fill: currentColor; }
+.reviews__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: clamp(20px, 2.6vw, 40px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-line); }
+.reviews__facts li { padding-top: clamp(16px, 2vw, 28px); }
+.reviews__facts li + li { padding-left: clamp(18px, 2.4vw, 40px); border-left: 1px solid var(--c-line); }
+.reviews__facts b { display: block; font: 800 clamp(3.6rem, 8vw, 8rem)/0.86 var(--f-display); color: var(--c-text); }
+.reviews__facts span { display: block; margin-top: 8px; font-size: 15px; color: var(--c-muted); }
+.reviews__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-top: clamp(18px, 2.2vw, 32px); font-size: 15px; color: var(--c-muted); }
+.reviews__meta .link { color: var(--c-text); white-space: nowrap; }
 .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px) clamp(28px, 6vw, 96px); }
 .quote { padding-top: 22px; border-top: 1px solid var(--c-line); }
 .quote:nth-child(even) { margin-top: clamp(0px, 7vw, 110px); }
@@ -218,9 +227,9 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 .crew__facts dt { font: 800 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; color: var(--c-gold); }
 .crew__facts dd { margin-top: 8px; font-size: 15px; color: var(--c-muted); }
 /* клиентская комната — четвёртая колонка той же строки: та же линия сверху, заголовок в рост дат, кадр справа от текста */
-.crew__coffee { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 20px; padding-top: 16px; border-top: 1px solid var(--c-line); }
-.crew__coffee .crop { position: relative; inset: auto; grid-column: 2; grid-row: 1; width: 112px; aspect-ratio: 4 / 5; }
-.crew__coffee figcaption { grid-column: 1; grid-row: 1; font-size: 15px; color: var(--c-muted); }
+.crew__coffee { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 20px; padding-top: 16px; border-top: 1px solid var(--c-line); }
+.crew__coffee .crop { position: relative; inset: auto; grid-column: 1; grid-row: 1; width: 112px; aspect-ratio: 4 / 5; }
+.crew__coffee figcaption { grid-column: 2; grid-row: 1; font-size: 15px; color: var(--c-muted); }
 .crew__coffee b { display: block; margin-bottom: 8px; font: 800 clamp(1.8rem, 3vw, 2.8rem)/1 var(--f-display); text-transform: uppercase; color: var(--c-gold); }
 
 /* ---------- 9. запись ---------- */
@@ -247,31 +256,27 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
 .form__note { min-height: 1.4em; font-size: 14px; font-weight: 500; }
 
 /* ---------- текст по ширине ---------- */
-/* На экранах от 1024px абзацы выровнены по обоим краям, слова не переносятся. Большие пробелы убирает site.js: если
-   браузерная разбивка на строки даёт широкие пробелы, скрипт разбивает абзац сам (строка — span[data-ln] со своим
-   трекингом). Здесь обычный перенос строк вместо pretty: pretty укорачивает предпоследние строки, и выключка
-   растягивает их. Абзац, который выровнять не вышло, скрипт возвращает к левому краю: data-fit="left".
-   На телефоне и в узких карточках (.steps4) в строке 4–5 слов: без переноса слов 40 % абзацев выходят с дырами,
-   поэтому там левый край.
-   Крупная фраза .say__text и заголовки — тоже по левому краю. Правила в :where: своё выравнивание блока их перекрывает. */
+/* Абзацы выровнены по обоим краям на всех экранах, слова не переносятся. Выключку включает атрибут data-fit, который
+   ставит site.js после проверки абзаца: "ok" — браузерная разбивка без широких пробелов; "lines" — скрипт разбил
+   абзац сам (строка — span[data-ln] со своим трекингом; строка, которую без дыр не растянуть, остаётся короткой,
+   после неё br[data-ln]); "left" — выровнять не вышло. Без атрибута (скрипт ещё не отработал) — левый край.
+   Здесь обычный перенос строк вместо pretty: pretty укорачивает предпоследние строки, и выключка растягивает их.
+   Крупная фраза .say__text и заголовки — по левому краю. Правила в :where: своё выравнивание блока их перекрывает. */
 :where(.zero__text p, .works__more, .step > p, .crew__film figcaption p, .phead__lead, .prices__short,
   .pricelist__note, .parts__intro, .split__intro, .part__text, .grm__text, .prose p:not(.doc__stub), .doc__body li, .band__head p) { --just: 1; }
-@media (min-width: 1024px) {
-  :where([data-just]) { text-align: justify; text-wrap: wrap; }
-  [data-ln] { white-space: nowrap; }
-  [data-fit="left"] { text-align: start; text-wrap: pretty; }
-}
+:where([data-just]) { text-wrap: wrap; }
+:where([data-fit="ok"], [data-fit="lines"]) { text-align: justify; }
+[data-fonts-busy] [data-fit] { text-align: start; }
+span[data-ln] { white-space: nowrap; }
+[data-fit="left"] { text-wrap: pretty; }
 
 /* ---------- подвал ---------- */
 .foot { overflow: hidden; padding-bottom: 28px; }
-/* вывеска в подвале: сгенерированный кадр (assets/stock/sign.jpg), края кадра уведены в чёрный; screen — чёрное кадра не видно на фоне */
-.foot__sign { padding-top: clamp(4px, 1.4vw, 20px); }
-.foot__sign img { display: block; width: min(100%, max(360px, 66vw), 960px); height: auto; margin-inline: auto; mix-blend-mode: screen; }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--c-line); font-size: 14px; color: var(--c-muted); }
 .foot__row ul { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .foot__row a { color: var(--c-text); text-underline-offset: 0.25em; }
 .foot__credit { flex-basis: 100%; }
-.foot__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 28px 32px; padding: 36px 0 44px; border-top: 1px solid var(--c-line); }
+.foot__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 28px 32px; padding: clamp(44px, 5vw, 72px) 0 44px; }
 .foot__h { margin-bottom: 14px; font: 800 1.7rem/1 var(--f-display); text-transform: uppercase; color: var(--c-text); }
 .foot__nav li + li { margin-top: 6px; }
 .foot__nav a { font-size: 15px; color: var(--c-muted); text-decoration: none; }
@@ -341,15 +346,15 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
   .visit__pin { min-height: 0; padding: 64px 0 40px; gap: 20px; }
   .visit__progress { display: none; }
   .visit__track { display: block; width: auto; padding: 0 var(--gut); }
-  .step { width: auto; display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: 8px; padding: 22px 0 26px; border-left: 0; border-top: 1px solid var(--c-line-ink); }
-  .step__no { grid-row: 1 / span 3; margin: 0; font-size: 6rem; line-height: 0.82; -webkit-text-stroke-width: 2px; }
-  .step h3 { font-size: 2.9rem; margin-bottom: 10px; }
-  .step > p, .step blockquote { grid-column: 2; max-width: none; }
+  .step { width: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 14px; padding: 22px 0 26px; border-left: 0; border-top: 1px solid var(--c-line-ink); }
+  .step__no { margin: 0; font-size: 6rem; line-height: 0.82; -webkit-text-stroke-width: 2px; }
+  .step h3 { font-size: 2.9rem; margin-bottom: 0; }
+  .step > p, .step blockquote { grid-column: 1 / -1; max-width: none; }
+  .step > p { margin-top: 12px; }
   .step blockquote { margin-top: 14px; }
 
   .reviews { padding: 64px 0 72px; }
-  .reviews__top { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 36px; }
-  .reviews__num { font-size: 52vw; }
+  .reviews__top { margin-bottom: 36px; }
   .quotes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .quote:nth-child(even) { margin-top: 0; }
   .quote p { font-size: 1.25rem; }
@@ -379,6 +384,26 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
   .dock .dock__book:focus-visible { outline-color: var(--c-gold); }
 }
 
+@media (max-width: 599px) {
+  .reviews__top { flex-direction: column; align-items: stretch; gap: 22px; }
+  .reviews__num { font-size: min(92vw, 23rem); }
+  .reviews__stars svg { max-width: none; }
+}
+/* визит без анимации и без скрипта: шаги сеткой, а не лентой за краем экрана */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .visit__pin { min-height: 0; overflow: visible; }
+  .visit__progress { display: none; }
+  .visit__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(40px, 6vw, 80px); width: auto; padding: 0 var(--edge); }
+  .step { width: auto; }
+  .step__no { font-size: clamp(8rem, 14vw, 13rem); }
+}
+@media (min-width: 900px) {
+  html:not(.js) .visit__pin { min-height: 0; overflow: visible; }
+  html:not(.js) .visit__progress { display: none; }
+  html:not(.js) .visit__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(40px, 6vw, 80px); width: auto; padding: 0 var(--edge); }
+  html:not(.js) .step { width: auto; }
+  html:not(.js) .step__no { font-size: clamp(8rem, 14vw, 13rem); }
+}
 @media (prefers-reduced-motion: reduce) {
   .tags__track { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
