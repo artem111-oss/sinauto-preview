@@ -80,7 +80,7 @@
           var c = navigator.connection || {}, u = v && v.getAttribute('data-src');
           if (!u || c.saveData || /2g/.test(c.effectiveType || '')) return;
           var phone = !matchMedia('(min-width: 900px)').matches;
-          if (phone) u = u.replace('.mp4', '-m.mp4');
+          if (phone) { var r = (v.clientWidth || innerWidth) / (v.clientHeight || innerHeight); u = u.replace('.mp4', r > 0.9 ? '-w.mp4' : r > 0.6 ? '-s.mp4' : '-p.mp4'); }  /* без знака «меньше»: типограф build.py принял бы его за тег */
           var go = function (src) { v.src = src; if (v._want !== false) { var p = v.play(); if (p) p.catch(function () {}); } };
           v._u = u; v.preload = 'auto';
           if (phone && window.fetch && window.URL && URL.createObjectURL) fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { go(URL.createObjectURL(b)); }, function () { go(u); });

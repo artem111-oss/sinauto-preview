@@ -42,7 +42,10 @@
   const net = navigator.connection || {};
   const lite = !!net.saveData || /2g/.test(net.effectiveType || '');
   const whole = !desktop.matches && !!window.fetch && !!window.URL && !!URL.createObjectURL;
-  const sized = (u) => (desktop.matches || /-m\.mp4$/.test(u) ? u : u.replace('.mp4', '-m.mp4'));
+  // На телефоне — кусок кадра под форму блока (tools/encode_mobile.py): узкий -p, около 4:5 -s, широкий -w.
+  // Пропорция берётся у самого видео: object-fit: cover показывает из кадра ровно её.
+  const cut = (v) => { const r = ((v && v.clientWidth) || innerWidth) / ((v && v.clientHeight) || innerHeight); return r <= 0.6 ? 'p' : r <= 0.9 ? 's' : 'w'; };
+  const sized = (u, v) => (desktop.matches || /-[psw]\.mp4$/.test(u) ? u : u.replace('.mp4', '-' + (/\/zero-[^/]*$/.test(u) ? 'w' : cut(v)) + '.mp4'));
   const blobs = new Map(), queue = []; let loading = false, hold = false;
   const start = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   const put = (v, u, src) => { if (v._u !== u) return; v.src = src; if (v._want) start(v); };
@@ -68,7 +71,7 @@
     if (urgent) queue.unshift([v, u]); else queue.push([v, u]);
     pump();
   };
-  const arm = (v, urgent) => { if (v.dataset.src) feed(v, sized(v.dataset.src), urgent); };
+  const arm = (v, urgent) => { if (v.dataset.src) feed(v, sized(v.dataset.src, v), urgent); };
   const play = (v) => { v._want = true; arm(v, true); if (v.getAttribute('src')) start(v); };
   const stop = (v) => { v._want = false; v.pause(); };
   const lazyVideo = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? play(e.target) : stop(e.target); }), { rootMargin: '160px' });
@@ -147,7 +150,7 @@
       works.forEach((w) => { const on = w === li; w.classList.toggle('is-active', on); $('button', w).setAttribute('aria-pressed', on); });
       if (key === cur && vid.getAttribute('src')) return;
       cur = key;
-      const swap = () => { vid.poster = base + key + '.jpg'; feed(vid, sized(base + key + '.mp4'), true); no.textContent = $('.work__no', li).textContent; name.textContent = $('.work__name', li).textContent; play(vid); };
+      const swap = () => { vid.poster = base + key + '.jpg'; feed(vid, sized(base + key + '.mp4', vid), true); no.textContent = $('.work__no', li).textContent; name.textContent = $('.work__name', li).textContent; play(vid); };
       if (motion) {
         if (busy) busy.kill();
         busy = gsap.timeline().to(screen, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.3, ease: 'power3.in' }).add(swap).fromTo(screen, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.65, ease: 'expo.out' }).fromTo(vid, { scale: 1.18 }, { scale: 1, duration: 1.1, ease: 'expo.out' }, '<');
@@ -158,7 +161,7 @@
       b.addEventListener('click', () => show(li)); b.addEventListener('focus', () => show(li));
       if (canHover) b.addEventListener('mouseenter', () => show(li));
     });
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) { feed(vid, sized(base + cur + '.mp4'), true); play(vid); } else stop(vid); }, { rootMargin: whole ? '700px' : '100px' }).observe(screen);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { feed(vid, sized(base + cur + '.mp4', vid), true); play(vid); } else stop(vid); }, { rootMargin: whole ? '700px' : '100px' }).observe(screen);
     const grid = screen.parentElement;
     const place = () => { const on = $('.work.is-active') || works[0]; if (desktop.matches) grid.appendChild(screen); else on.appendChild(screen); };
     works.forEach((li) => $('button', li).addEventListener('click', () => { if (!desktop.matches) li.appendChild(screen); }));
