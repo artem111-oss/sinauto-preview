@@ -280,7 +280,11 @@
     const glue = (el) => {                                 // последнее короткое слово абзаца не остаётся в строке одно
       const last = textNodes(el).filter((n) => n.data.trim()).pop();
       const m = last && last.data.match(/^([\s\S]*\S) (\S{1,12})(\s*)$/);
-      if (m) last.data = m[1] + NBSP + m[2] + m[3];
+      if (!m) return;
+      const tail = m[1].match(/[^ \n\t\r]*$/)[0].length + 1 + m[2].length;   // неразрывный хвост вместе с уже приклеенными словами (не&nbsp;навязывают)
+      const fs = parseFloat(getComputedStyle(el).fontSize) || 16, cap = el.clientWidth / (fs * 0.55);   // знаков в строке, примерно
+      if (cap && tail > cap * 0.6) return;                 // хвост больше полстроки уедет вниз целиком и оставит короткую строку выше
+      last.data = m[1] + NBSP + m[2] + m[3];
     };
     const range = d.createRange();
     const rect = (n, a, b) => { range.setStart(n, a); range.setEnd(n, b); return range.getBoundingClientRect(); };
