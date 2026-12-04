@@ -406,7 +406,7 @@
       } finally { el.style.textAlign = ''; }
     };
     const marked = (el) => !!el && getComputedStyle(el).getPropertyValue('--just').trim() === '1';
-    const just = $$('p, li, span').filter((el) => marked(el) && !marked(el.parentElement));
+    const just = $$('p, li, span, dd, figcaption').filter((el) => marked(el) && !marked(el.parentElement));
     if (just.length) {
       just.forEach((el) => { glue(el); el.setAttribute('data-just', ''); });
       let queue = [], timer = 0, spent = 0, height = root.scrollHeight;

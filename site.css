@@ -261,9 +261,11 @@ h3 { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-display); text-transform: u
    абзац сам (строка — span[data-ln] со своим трекингом; строка, которую без дыр не растянуть, остаётся короткой,
    после неё br[data-ln]); "left" — выровнять не вышло. Без атрибута (скрипт ещё не отработал) — левый край.
    Здесь обычный перенос строк вместо pretty: pretty укорачивает предпоследние строки, и выключка растягивает их.
-   Крупная фраза .say__text и заголовки — по левому краю. Правила в :where: своё выравнивание блока их перекрывает. */
-:where(.zero__text p, .works__more, .step > p, .crew__film figcaption p, .phead__lead, .prices__short,
-  .pricelist__note, .parts__intro, .split__intro, .part__text, .grm__text, .prose p:not(.doc__stub), .doc__body li, .band__head p) { --just: 1; }
+   Помечен весь текст страницы: абзацы, отзывы, подписи, строки списков и «Часы, адрес…» в dd. Однострочное выключка
+   не трогает (последняя строка не растягивается), заголовки — по левому краю. Правила в :where: своё выравнивание
+   блока (text-align: right у .works__head p и т. п.) их перекрывает. */
+:where(main p:not(.doc__stub), main dd, main figcaption:not([class]):not(.crew__film > *):not([data-screen] > *),
+  .doc__body li, .prices__short, .cookies p) { --just: 1; }
 :where([data-just]) { text-wrap: wrap; }
 :where([data-fit="ok"], [data-fit="lines"]) { text-align: justify; }
 [data-fonts-busy] [data-fit] { text-align: start; }
