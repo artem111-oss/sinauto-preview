@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 32'%3E%3Cpath d='M14 1.5 26.5 8.75v14.5L14 30.5 1.5 23.25V8.75Z' fill='%23100e0c' stroke='%23cba55b' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/stock/lift.jpg">
+<link rel="preload" as="image" href="assets/stock/raise.jpg">
 <!-- build:meta -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="box-api" content="">
@@ -74,7 +74,7 @@
   <div class="hero__pin" data-hero-pin>
     <div class="aperture" data-aperture aria-hidden="true">
       <div class="aperture__film crop" data-film>
-        <video class="is-on" muted loop playsinline preload="metadata" poster="assets/stock/lift.jpg" data-src="assets/stock/lift.mp4"></video>
+        <video class="is-on" muted loop playsinline preload="metadata" poster="assets/stock/raise.jpg" data-src="assets/stock/raise.mp4"></video>
         <script>/* первый клип героя не ждёт site.js: загрузка начинается, как только разметка прочитана; на телефоне — целиком, потом показ */
         (function (v) {
           var c = navigator.connection || {}, u = v && v.getAttribute('data-src');
@@ -86,7 +86,7 @@
           if (phone && window.fetch && window.URL && URL.createObjectURL) fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { go(URL.createObjectURL(b)); }, function () { go(u); });
           else go(u);
         })(document.currentScript.previousElementSibling);</script>
-        <video muted loop playsinline preload="none" poster="assets/stock/show.jpg" data-src="assets/stock/show.mp4"></video>
+        <video muted loop playsinline preload="none" poster="assets/stock/gauge.jpg" data-src="assets/stock/gauge.mp4"></video>
         <video muted loop playsinline preload="none" poster="assets/stock/fix.jpg" data-src="assets/stock/fix.mp4"></video>
       </div>
       <div class="aperture__tone"></div>
