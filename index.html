@@ -75,6 +75,17 @@
     <div class="aperture" data-aperture aria-hidden="true">
       <div class="aperture__film crop" data-film>
         <video class="is-on" muted loop playsinline preload="metadata" poster="assets/stock/lift.jpg" data-src="assets/stock/lift.mp4"></video>
+        <script>/* первый клип героя не ждёт site.js: загрузка начинается, как только разметка прочитана; на телефоне — целиком, потом показ */
+        (function (v) {
+          var c = navigator.connection || {}, u = v && v.getAttribute('data-src');
+          if (!u || c.saveData || /2g/.test(c.effectiveType || '')) return;
+          var phone = !matchMedia('(min-width: 900px)').matches;
+          if (phone) u = u.replace('.mp4', '-m.mp4');
+          var go = function (src) { v.src = src; if (v._want !== false) { var p = v.play(); if (p) p.catch(function () {}); } };
+          v._u = u; v.preload = 'auto';
+          if (phone && window.fetch && window.URL && URL.createObjectURL) fetch(u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { go(URL.createObjectURL(b)); }, function () { go(u); });
+          else go(u);
+        })(document.currentScript.previousElementSibling);</script>
         <video muted loop playsinline preload="none" poster="assets/stock/show.jpg" data-src="assets/stock/show.mp4"></video>
         <video muted loop playsinline preload="none" poster="assets/stock/fix.jpg" data-src="assets/stock/fix.mp4"></video>
       </div>

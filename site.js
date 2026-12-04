@@ -37,11 +37,43 @@
   $$('[data-open-long]').forEach((el) => { el.textContent = open ? 'Сейчас открыто.' : 'Сейчас закрыто, сообщение прочитаем, когда откроемся.'; });
 
   /* --- видео: источник подставляется по требованию, вне экрана пауза --- */
-  const sized = (u) => (desktop.matches || /zero-|-m\.mp4$/.test(u) ? u : u.replace('.mp4', '-m.mp4'));
-  const arm = (v) => { if (!v.getAttribute('src') && v.dataset.src) v.src = sized(v.dataset.src); };
-  const play = (v) => { arm(v); const p = v.play(); if (p) p.catch(() => {}); };
-  const lazyVideo = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? play(e.target) : e.target.pause(); }), { rootMargin: '160px' });
-  if (!reduce) $$('video[data-autoplay]').forEach((v) => lazyVideo.observe(v));
+  /* На телефоне клип сначала скачивается целиком (по одному за раз, нужный сейчас — без очереди) и играет из памяти:
+     сеть проседает — он не замирает посреди показа, до готовности стоит заставка. Экономия трафика или 2G — только заставки. */
+  const net = navigator.connection || {};
+  const lite = !!net.saveData || /2g/.test(net.effectiveType || '');
+  const whole = !desktop.matches && !!window.fetch && !!window.URL && !!URL.createObjectURL;
+  const sized = (u) => (desktop.matches || /-m\.mp4$/.test(u) ? u : u.replace('.mp4', '-m.mp4'));
+  const blobs = new Map(), queue = []; let loading = false, hold = false;
+  const start = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
+  const put = (v, u, src) => { if (v._u !== u) return; v.src = src; if (v._want) start(v); };
+  const pump = () => {
+    if (loading || hold) return;
+    const job = queue.shift(); if (!job) return;
+    const [v, u] = job;
+    if (v._u !== u) { pump(); return; }                    // за время ожидания ролику назначили другой клип
+    if (blobs.has(u)) { put(v, u, blobs.get(u)); pump(); return; }
+    loading = true;
+    fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then((b) => { const o = URL.createObjectURL(b); blobs.set(u, o); put(v, u, o); }, () => put(v, u, u))
+      .then(() => { loading = false; pump(); });
+  };
+  const guard = (v) => { if (v._guard) return; v._guard = true; v.addEventListener('error', () => { if (v._u && /^blob:/.test(v.src)) { v.src = v._u; if (v._want) start(v); } }); };   // клип из памяти не пошёл — обычная загрузка
+  const feed = (v, u, urgent) => {
+    if (lite || v._u === u) return;
+    v._u = u;
+    if (!whole) { v.src = u; return; }
+    guard(v);
+    if (blobs.has(u)) { v.src = blobs.get(u); return; }
+    if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }   // пока грузится новый клип — заставка
+    if (urgent) queue.unshift([v, u]); else queue.push([v, u]);
+    pump();
+  };
+  const arm = (v, urgent) => { if (v.dataset.src) feed(v, sized(v.dataset.src), urgent); };
+  const play = (v) => { v._want = true; arm(v, true); if (v.getAttribute('src')) start(v); };
+  const stop = (v) => { v._want = false; v.pause(); };
+  const lazyVideo = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? play(e.target) : stop(e.target); }), { rootMargin: '160px' });
+  const nearVideo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { arm(e.target); nearVideo.unobserve(e.target); } }), { rootMargin: '900px' });
+  $$('video[data-autoplay]').forEach((v) => { lazyVideo.observe(v); if (whole) nearVideo.observe(v); });   // и при «уменьшении движения»: видео остаются, отключаются только выезды и сдвиги (решение владельца)
 
   /* --- герой: слова по очереди, под каждое свой кадр --- */
   const hero = $('[data-hero]'), pin = $('[data-hero-pin]');
@@ -51,14 +83,20 @@
     active = i;
     words.forEach((w, k) => w.classList.toggle('is-on', k === i));
     caps.forEach((c, k) => c.classList.toggle('is-on', k === i));
-    clips.forEach((v, k) => { v.classList.toggle('is-on', k === i); if (k === i) play(v); else setTimeout(() => { if (active !== k) v.pause(); }, 950); });
+    clips.forEach((v, k) => { v.classList.toggle('is-on', k === i); if (k === i) play(v); else { v._want = false; setTimeout(() => { if (active !== k) v.pause(); }, 950); } });
   };
   const cycle = (on) => { clearInterval(timer); if (on) timer = setInterval(() => setWord((active + 1) % words.length), 4200); };
   if (hero && words.length) {
     setWord(0);
+    if (clips[0]) guard(clips[0]);
+    if (whole && clips[0] && clips[0]._u && !clips[0].getAttribute('src')) {   // первый клип героя качает разметка: остальные ждут его, чтобы не делить канал
+      hold = true;
+      const free = () => { if (hold) { hold = false; pump(); } };
+      clips[0].addEventListener('loadeddata', free, { once: true }); clips[0].addEventListener('error', free, { once: true }); setTimeout(free, 8000);
+    }
     const warm = () => clips.forEach((v) => { v.preload = 'auto'; arm(v); });
     if (clips[0]) clips[0].addEventListener('playing', warm, { once: true });
-    new IntersectionObserver(([e]) => { cycle(e.isIntersecting); if (e.isIntersecting) play(clips[active]); else clips.forEach((v) => v.pause()); }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(([e]) => { cycle(e.isIntersecting); if (e.isIntersecting) play(clips[active]); else clips.forEach(stop); }, { threshold: 0.05 }).observe(hero);
     if (canHover) words.forEach((w, k) => w.addEventListener('mouseenter', () => { setWord(k); cycle(true); }));
   }
 
@@ -72,7 +110,7 @@
       .from('.hero__title .w i', { yPercent: 108, duration: 1.1, stagger: 0.12 }, 0.2)
       .from('.hero__bar > *', { opacity: 0, y: 18, duration: 0.7, stagger: 0.08 }, 0.8)
       .from('.hero__caps', { opacity: 0, duration: 0.7 }, 1.1)
-      .from('.nav', { opacity: 0, y: -16, duration: 0.6 }, 0.8);
+      .fromTo('.nav', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0.8);   // конец задан явно и стиль снят: иначе шапка остаётся на −16px и не прячется при прокрутке
     /* прокрутка: кадр слегка отстаёт от страницы, одна прокрутка уводит дальше */
     gsap.to(ap, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: pin, start: 'top top', end: 'bottom top', scrub: true } });
   }
@@ -109,7 +147,7 @@
       works.forEach((w) => { const on = w === li; w.classList.toggle('is-active', on); $('button', w).setAttribute('aria-pressed', on); });
       if (key === cur && vid.getAttribute('src')) return;
       cur = key;
-      const swap = () => { vid.poster = base + key + '.jpg'; vid.src = sized(base + key + '.mp4'); no.textContent = $('.work__no', li).textContent; name.textContent = $('.work__name', li).textContent; const p = vid.play(); if (p) p.catch(() => {}); };
+      const swap = () => { vid.poster = base + key + '.jpg'; feed(vid, sized(base + key + '.mp4'), true); no.textContent = $('.work__no', li).textContent; name.textContent = $('.work__name', li).textContent; play(vid); };
       if (motion) {
         if (busy) busy.kill();
         busy = gsap.timeline().to(screen, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.3, ease: 'power3.in' }).add(swap).fromTo(screen, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.65, ease: 'expo.out' }).fromTo(vid, { scale: 1.18 }, { scale: 1, duration: 1.1, ease: 'expo.out' }, '<');
@@ -120,7 +158,7 @@
       b.addEventListener('click', () => show(li)); b.addEventListener('focus', () => show(li));
       if (canHover) b.addEventListener('mouseenter', () => show(li));
     });
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!vid.getAttribute('src')) vid.src = sized(base + cur + '.mp4'); play(vid); } else vid.pause(); }, { rootMargin: '100px' }).observe(screen);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { feed(vid, sized(base + cur + '.mp4'), true); play(vid); } else stop(vid); }, { rootMargin: whole ? '700px' : '100px' }).observe(screen);
     const grid = screen.parentElement;
     const place = () => { const on = $('.work.is-active') || works[0]; if (desktop.matches) grid.appendChild(screen); else on.appendChild(screen); };
     works.forEach((li) => $('button', li).addEventListener('click', () => { if (!desktop.matches) li.appendChild(screen); }));
